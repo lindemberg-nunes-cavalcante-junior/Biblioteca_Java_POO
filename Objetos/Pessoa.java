@@ -23,6 +23,14 @@ class Pessoa implements regra {
     public Integer getIdade(){
         return Idade;
     }
+
+    public void setIdade(Integer idade) {
+        Idade = idade;
+    }
+
+    public void setNome(String nome) {
+        Nome = nome;
+    }
 }
 
 
@@ -43,6 +51,14 @@ public class Funcionario extends Pessoa{
     public Integer getSalario(){
         return Salario;
     }
+
+    public void setFuncao(String funcao) {
+        Funcao = funcao;
+    }
+
+    public void setSalario(Integer salario) {
+        Salario = salario;
+    }
 }
 
 public class Cliente extends Pessoa{
@@ -51,6 +67,14 @@ public class Cliente extends Pessoa{
 
     public Cliente(String Nome,Integer Idade){
         super(Nome,Idade);
+    }
+
+    public void setAtrasado(Boolean atrasado) {
+        Atrasado = atrasado;
+    }
+
+    public void setEmprestimos(List<Livro> emprestimos) {
+        this.emprestimos = emprestimos;
     }
 
     public Boolean getAtrasado(){
