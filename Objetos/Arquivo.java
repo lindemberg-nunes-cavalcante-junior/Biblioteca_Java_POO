@@ -1,6 +1,7 @@
 package Objetos;
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Arquivo {
 
@@ -40,7 +41,7 @@ public class Arquivo {
         return linhas;
     }
 
-    public ArrayList<String> procurar(String entrada) {
+    public String[] procurar(String entrada) {
 
         ArrayList<String> resultados = new ArrayList<>();
 
@@ -50,7 +51,46 @@ public class Arquivo {
                 resultados.add(linha);
             }
         }
-
-        return resultados;
+        String linha = resultados.get(0);
+        String[] dados = linha.split(" ");
+        return dados;
     }
+    public void remover(String entrada) {
+
+        Arquivo arquivo = new Arquivo(this.caminho);
+        ArrayList<String> linhas = arquivo.ler();
+
+        boolean removido = false;
+
+        for (int i = 0; i < linhas.size(); i++) {
+
+            String[] dados = linhas.get(i).split("\\s+");
+
+            if (dados[0].equalsIgnoreCase(entrada)) {
+                linhas.remove(i);
+                removido = true;
+                break;
+            }
+        }
+
+        if (removido) {
+
+            try (FileWriter writer = new FileWriter("usuarios.txt", false)) {
+
+                for (String linha : linhas) {
+                    writer.write(linha + "\n");
+                }
+
+                System.out.println("Usuário removido com sucesso!");
+
+            } catch (IOException e) {
+                System.out.println("Erro ao remover: " + e.getMessage());
+            }
+
+        } else {
+            System.out.println("Usuário não encontrado!");
+        }
+    }
+
+
 }
