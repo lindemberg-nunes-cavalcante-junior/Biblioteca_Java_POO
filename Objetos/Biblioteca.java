@@ -6,8 +6,8 @@ import java.util.List;
 public class Biblioteca{
     private String Nome;
     private List<Livro> livros;
-    private List<Cliente> clientes;
-    private List<Funcionario> funcionarios;
+    private List<Pessoa.Cliente> clientes;
+    private List<Pessoa.Funcionario> funcionarios;
 
     public Biblioteca(String Nome){
         this.Nome = Nome;
@@ -33,19 +33,19 @@ public class Biblioteca{
         livros.add(Livro);
     }
 
-    public void addCliente(Cliente cliente){
+    public void addCliente(Pessoa.Cliente cliente){
         clientes.add(cliente);
     }
 
-    public void loadCliente(Cliente cliente){
+    public void loadCliente(Pessoa.Cliente cliente){
         clientes.add(cliente);
     }
 
-    public void addFuncionario(Funcionario funcionario){
+    public void addFuncionario(Pessoa.Funcionario funcionario){
         funcionarios.add(funcionario);
     }
 
-    public void loadFuncionario(Funcionario funcionario){
+    public void loadFuncionario(Pessoa.Funcionario funcionario){
         funcionarios.add(funcionario);
     }
 
@@ -58,7 +58,7 @@ public class Biblioteca{
     }
 
     public void delFuncionario(String Nome){
-        for (Funcionario i : funcionarios){
+        for (Pessoa.Funcionario i : funcionarios){
             if(i.getNome() == Nome){
                 livros.remove(i);
             }
@@ -66,7 +66,7 @@ public class Biblioteca{
     }
 
     public void delCliente(String Nome){
-        for (Cliente i : clientes){
+        for (Pessoa.Cliente i : clientes){
             if(i.getNome() == Nome){
                 livros.remove(i);
             }
