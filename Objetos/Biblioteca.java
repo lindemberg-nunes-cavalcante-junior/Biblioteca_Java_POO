@@ -30,7 +30,6 @@ public class Biblioteca{
         livros.add(Livro);
     }
     public void loadLivro(Livro Livro){
-        //String Titulo,String Autor,String Edicao,String Secao,Boolean Fileira,Integer Coluna,Integer Ano    
         livros.add(Livro);
     }
 
@@ -38,7 +37,15 @@ public class Biblioteca{
         clientes.add(cliente);
     }
 
+    public void loadCliente(Cliente cliente){
+        clientes.add(cliente);
+    }
+
     public void addFuncionario(Funcionario funcionario){
+        funcionarios.add(funcionario);
+    }
+
+    public void loadFuncionario(Funcionario funcionario){
         funcionarios.add(funcionario);
     }
 

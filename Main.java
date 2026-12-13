@@ -20,7 +20,41 @@ public class Main {
         return 2;
     }
     return 0;
-}
+    }
+    public static void mainaddlivro(Biblioteca biblioteca) throws IOException{
+        ArrayList<String> templivro = new ArrayList<>();
+        BufferedReader ETlivro = new BufferedReader(new InputStreamReader(System.in));
+        // Titulo, Autor, Edicao, Secao, Fileira, Coluna, Ano    
+        System.out.println("Título do livro: ");
+        String user = ETlivro.readLine();
+        templivro.add(user);
+        System.out.println("Autor: ");
+        user = ETlivro.readLine();
+        templivro.add(user);
+        System.out.println("Edição: ");
+        user = ETlivro.readLine();
+        templivro.add(user);
+        System.out.println("Seção: ");
+        user = ETlivro.readLine();
+        templivro.add(user);
+        System.out.println("Fileira: ");
+        user = ETlivro.readLine();
+        templivro.add(user);
+        System.out.println("Coluna 0 ou 1: ");
+        user = ETlivro.readLine();
+        templivro.add(user);
+        System.out.println("Ano: ");
+        user = ETlivro.readLine();
+        templivro.add(user);
+        biblioteca.addLivro(new Livro(
+        templivro.get(0),
+        templivro.get(1),
+        templivro.get(2),
+        templivro.get(3),
+        templivro.get(4).equals("1"),
+        Integer.parseInt(templivro.get(5)),
+        Integer.parseInt(templivro.get(6))));
+    }
     public static void main() throws IOException{
         Biblioteca biblioteca = new Biblioteca("IFRN");
         Arquivo arquivoregistro = new Arquivo("registro");
@@ -67,43 +101,21 @@ public class Main {
                             while ((lixo = (char) System.in.read()) != '\n') {/*Deleta a sobra que da entrada*/}
                             switch(operation){
                             case '1':
-                                break;
-                            case '2':
                                 
                                 break;
+                            case '2':
+                                IO.println();
+                                IO.println("-------------------Livros na biblioteca-----------------");
+                                IO.println();
+                                for (String linha : linhas) {
+                                        IO.print(linha);
+                                }
+                                IO.println();
+                                IO.println();
+                                IO.println();
+                                break;
                             case '3':
-                                ArrayList<String> templivro = new ArrayList<>();
-                                BufferedReader ETlivro = new BufferedReader(new InputStreamReader(System.in));
-                                // Titulo, Autor, Edicao, Secao, Fileira, Coluna, Ano    
-                                System.out.println("Título do livro: ");
-                                String user = ETlivro.readLine();
-                                templivro.add(user);
-                                System.out.println("Autor: ");
-                                user = ETlivro.readLine();
-                                templivro.add(user);
-                                System.out.println("Edição: ");
-                                user = ETlivro.readLine();
-                                templivro.add(user);
-                                System.out.println("Seção: ");
-                                user = ETlivro.readLine();
-                                templivro.add(user);
-                                System.out.println("Fileira: ");
-                                user = ETlivro.readLine();
-                                templivro.add(user);
-                                System.out.println("Coluna 0 ou 1: ");
-                                user = ETlivro.readLine();
-                                templivro.add(user);
-                                System.out.println("Ano: ");
-                                user = ETlivro.readLine();
-                                templivro.add(user);
-                                biblioteca.addLivro(new Livro(
-                                templivro.get(0),
-                                templivro.get(1),
-                                templivro.get(2),
-                                templivro.get(3),
-                                templivro.get(4).equals("1"),
-                                Integer.parseInt(templivro.get(5)),
-                                Integer.parseInt(templivro.get(6))));
+                                mainaddlivro(biblioteca);
                                 break;
                             default:
                                 break;
@@ -113,7 +125,9 @@ public class Main {
                     }
                     break;
                 case '2':
-                    IO.println(operation + " funciona");
+                    System.out.println("Para interagir digite a opção:");
+                    System.out.println("1: Listar livros");
+                    System.out.println("2: Adicionar livro");
                     break;
                 
                 default:
