@@ -17,6 +17,20 @@ public class Biblioteca{
     }
 
     public void addLivro(Livro Livro){
+        Arquivo arquivolivros = new Arquivo("livros");
+        //String Titulo,String Autor,String Edicao,String Secao,Boolean Fileira,Integer Coluna,Integer Ano    
+        arquivolivros.escrever(
+              Livro.getTitulo() + " , " 
+            + Livro.getAutor() + " , " 
+            + Livro.getEdicao() + " , " 
+            + Livro.getSecao() + " , " 
+            + Livro.getFileira() + " , " 
+            + Livro.getColuna() + " , " 
+            + Livro.getAno());
+        livros.add(Livro);
+    }
+    public void loadLivro(Livro Livro){
+        //String Titulo,String Autor,String Edicao,String Secao,Boolean Fileira,Integer Coluna,Integer Ano    
         livros.add(Livro);
     }
 
