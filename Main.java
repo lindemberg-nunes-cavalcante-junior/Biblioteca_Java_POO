@@ -4,57 +4,8 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import Objetos.*;
 
-public class Biblioteca{
-    private String Nome;
-    private List<Livro> livros;
-    private List<Cliente> clientes;
-    private List<Funcionario> funcionarios;
-
-    public Biblioteca(String Nome){
-        this.Nome = Nome;
-    }
-
-    public void addLivro(Livro Livro){
-        livros.add(Livro);
-    }
-
-    public void addCliente(Cliente cliente){
-        clientes.add(cliente);
-    }
-
-    public void addFuncionario(Funcionario funcionario){
-        funcionarios.add(funcionario);
-    }
-
-    public void delLivro(String Nome){
-        for (Livro i : livros){
-            if(i.getTitulo() == Nome){
-                livros.remove(i);
-            }
-        }
-    }
-
-    public void delFuncionario(String Nome){
-        for (Funcionario i : funcionarios){
-            if(i.getNome() == Nome){
-                livros.remove(i);
-            }
-        }
-    }
-
-    public void delCliente(String Nome){
-        for (Cliente i : clientes){
-            if(i.getNome() == Nome){
-                livros.remove(i);
-            }
-        }
-    }
-}
-
-
-
 public class Main {
-
+    Biblioteca biblioteca = new Biblioteca("IFRN");
     public static int login(Arquivo arquivo) throws IOException{
     BufferedReader login = new BufferedReader(new InputStreamReader(System.in));
     BufferedReader senha = new BufferedReader(new InputStreamReader(System.in));
@@ -73,8 +24,28 @@ public class Main {
 }
 
     public static void main() throws IOException{
+        Biblioteca biblioteca = new Biblioteca("IFRN");
         Arquivo arquivoregistro = new Arquivo("registro");
         Arquivo arquivolivros = new Arquivo("livros");
+        ArrayList<String> linhas = arquivolivros.ler();
+        ArrayList<String> livroArrayList = new ArrayList<>();
+        for (String linha : linhas) {
+            String[] livro = linha.split(" , ");
+            for (String dado : livro) {
+                //IO.println(dado);
+                livroArrayList.add(dado);
+            }
+
+            biblioteca.addLivro(new Livro(
+                livroArrayList.get(0),
+                livroArrayList.get(1),
+                livroArrayList.get(2),
+                livroArrayList.get(3),
+                livroArrayList.get(4).equals("1"),
+                Integer.parseInt(livroArrayList.get(5)),
+                Integer.parseInt(livroArrayList.get(6))));
+        }
+        //IO.println(biblioteca.getLivro("Dom Casmurro").getTitulo());
         char operation;
         int permissao;
         while (true){

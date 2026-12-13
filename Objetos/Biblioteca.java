@@ -1,8 +1,9 @@
-import java.util.*;
+package Objetos;
 
-import Objetos.*;
+import java.util.ArrayList;
+import java.util.List;
 
-class Biblioteca{
+public class Biblioteca{
     private String Nome;
     private List<Livro> livros;
     private List<Cliente> clientes;
@@ -10,6 +11,9 @@ class Biblioteca{
 
     public Biblioteca(String Nome){
         this.Nome = Nome;
+        this.livros = new ArrayList<>();
+        this.clientes = new ArrayList<>();
+        this.funcionarios = new ArrayList<>();
     }
 
     public void addLivro(Livro Livro){
@@ -47,15 +51,14 @@ class Biblioteca{
             }
         }
     }
-}
 
-public class Main {
-
-    public static void main(){
-        while (true){
-            IO.println("----------------------------------------");
-
-            IO.println("----------------------------------------");
+public Livro getLivro(String Nome) {
+    for (Livro livro : livros) {
+        if (livro.getTitulo().equalsIgnoreCase(Nome)) {
+            return livro;
         }
     }
+    return null;
+}
+
 }

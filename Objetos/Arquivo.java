@@ -52,7 +52,7 @@ public class Arquivo {
             }
         }
         String linha = resultados.get(0);
-        String[] dados = linha.split(" ");
+        String[] dados = linha.split(" , ");
         return dados;
     }
     public void remover(String entrada) {
