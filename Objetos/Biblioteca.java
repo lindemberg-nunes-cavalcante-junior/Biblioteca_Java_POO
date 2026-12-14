@@ -44,7 +44,18 @@ public class Biblioteca{
     public void addFuncionario(Pessoa.Funcionario funcionario){
         funcionarios.add(funcionario);
     }
-
+    
+    public void escreverFuncionario(Pessoa.Funcionario funcionario){
+        Arquivo arquivoregistro = new Arquivo("registro");
+        arquivoregistro.escrever(
+              funcionario.getNome() + " , " 
+            + funcionario.getIdade() + " , " 
+            + funcionario.getSenha() + " , " 
+            + funcionario.getFuncao() + " , " 
+            + funcionario.getSalario());
+        //        João , 30 , 25000 , funcionario , 10000
+        funcionarios.add(funcionario);
+    }
     public void loadFuncionario(Pessoa.Funcionario funcionario){
         funcionarios.add(funcionario);
     }
@@ -80,6 +91,10 @@ public Livro getLivro(String Nome) {
         }
     }
     return null;
+}
+
+public List<Livro> getLivros() {
+    return livros;
 }
 
 }

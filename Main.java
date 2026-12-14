@@ -13,10 +13,10 @@ public class Main {
         IO.println("Digite o sua senha:");
         String pass = senha.readLine();
         String[] usuario = arquivo.procurar(user);
-        if (usuario[1].equals(pass)) {
-            if (usuario[2].equals("admin")) {
+        if (usuario[2].equals(pass)) {
+            if (usuario[3].equals("admin")) {
                 return 1;
-            } else if (usuario[2].equals("funcionario")) {
+            } else if (usuario[3].equals("funcionario")) {
                 return 2;
             } else {
                 return 3;
@@ -89,6 +89,8 @@ public class Main {
                 livroArrayList.add(dado);
             }
 
+            IO.println(livroArrayList);
+
             biblioteca.loadLivro(new Livro(
                     livroArrayList.get(0),
                     livroArrayList.get(1),
@@ -97,8 +99,11 @@ public class Main {
                     livroArrayList.get(4).equals("1"),
                     Integer.parseInt(livroArrayList.get(5)),
                     Integer.parseInt(livroArrayList.get(6))));
+                    livroArrayList.removeAll(livroArrayList);
+
         }
         char operation;
+        char operation2;
         int permissao;
         while (true) {
             IO.println("----------------------------------------");
@@ -132,7 +137,7 @@ public class Main {
                                         System.out.println("Idade do funcionario: ");
                                         user = Etfunc.readLine();
                                         tempFunc.add(user);
-                                        System.out.println("Salario: ");
+                                        System.out.println("Senha: ");
                                         user = Etfunc.readLine();
                                         tempFunc.add(user);
                                         user = "funcionario";
@@ -140,7 +145,7 @@ public class Main {
                                         System.out.println("Salario do funcionario: ");
                                         user = Etfunc.readLine();
                                         tempFunc.add(user);
-                                        biblioteca.addFuncionario(
+                                        biblioteca.escreverFuncionario(
                                                 new Pessoa.Funcionario(tempFunc.get(0),
                                                         Integer.parseInt(tempFunc.get(1)),
                                                         tempFunc.get(2), tempFunc.get(3),
@@ -150,8 +155,8 @@ public class Main {
                                         IO.println();
                                         IO.println("-------------------Livros na biblioteca-----------------");
                                         IO.println();
-                                        for (String linha : linhas) {
-                                            IO.print(linha);
+                                        for (Livro livro : biblioteca.getLivros()) {
+                                            IO.println(livro.getTitulo()  + "-" + livro.getEdicao() + "-" +livro.getAutor());
                                         }
                                         IO.println();
                                         IO.println();
@@ -163,19 +168,20 @@ public class Main {
                                     default:
                                         break;
                                 }
+                                break;
                             case 2:
                                 System.out.println("Para interagir digite a opção:");
                                 System.out.println("1: Listar livros");
                                 System.out.println("2: Adicionar livro");
-                                operation = (char) System.in.read();
+                                operation2 = (char) System.in.read();
                                 while ((lixo = (char) System.in.read()) != '\n') {
                                     /* Deleta a sobra que da entrada */}
-                                switch (operation) {
+                                switch (operation2) {
                                     case '1':
                                         IO.println("-------------------Livros na biblioteca-----------------");
                                         IO.println();
                                         for (String linha : linhas) {
-                                            IO.print(linha);
+                                            IO.println(linha);
                                         }
                                         IO.println();
                                         IO.println();
@@ -189,7 +195,7 @@ public class Main {
                                         IO.println("-------------------Livros na biblioteca-----------------");
                                         IO.println();
                                         for (String linha : linhas) {
-                                            IO.print(linha);
+                                            IO.println(linha);
                                         }
                                         IO.println();
                                         IO.println();
