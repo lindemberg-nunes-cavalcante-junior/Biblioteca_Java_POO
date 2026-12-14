@@ -76,7 +76,15 @@ public class Main {
                 Integer.parseInt(templivro.get(6))));
     }
 
+    public static void listarLivros(Biblioteca biblioteca){
+        for (Livro livro : biblioteca.getLivros()) {
+                IO.println(livro.getTitulo()  + "-" + livro.getEdicao() + "-" +livro.getAutor());
+        }
+    }
+
     public static void main() throws IOException {
+        Scanner scanner = new Scanner(System.in);
+
         Biblioteca biblioteca = new Biblioteca("IFRN");
         Arquivo arquivoregistro = new Arquivo("registro");
         Arquivo arquivolivros = new Arquivo("livros");
@@ -124,6 +132,8 @@ public class Main {
                                 System.out.println("1: Registrar funcionario");
                                 System.out.println("2: Listar livros");
                                 System.out.println("3: Adicionar livro");
+                                System.out.println("4: Editar Livro");
+                                System.out.println("5: Excluir Livro");
                                 operation = (char) System.in.read();
                                 while ((lixo = (char) System.in.read()) != '\n') {
                                     /* Deleta a sobra que da entrada */}
@@ -155,15 +165,24 @@ public class Main {
                                         IO.println();
                                         IO.println("-------------------Livros na biblioteca-----------------");
                                         IO.println();
-                                        for (Livro livro : biblioteca.getLivros()) {
-                                            IO.println(livro.getTitulo()  + "-" + livro.getEdicao() + "-" +livro.getAutor());
-                                        }
+                                        listarLivros(biblioteca);
                                         IO.println();
                                         IO.println();
                                         IO.println();
                                         break;
                                     case '3':
                                         mainaddlivro(biblioteca);
+                                        break;
+                                    case '5':
+                                        IO.println();
+                                        IO.println("-------------------Digite o Nome do Livro-----------------");
+                                        IO.println();
+                                        String nome = scanner.next();
+                                        biblioteca.delLivro(nome);
+                                        arquivolivros.remover(nome);
+                                        IO.println();
+                                        IO.println();
+                                        IO.println();
                                         break;
                                     default:
                                         break;
@@ -180,9 +199,7 @@ public class Main {
                                     case '1':
                                         IO.println("-------------------Livros na biblioteca-----------------");
                                         IO.println();
-                                        for (String linha : linhas) {
-                                            IO.println(linha);
-                                        }
+                                        listarLivros(biblioteca);
                                         IO.println();
                                         IO.println();
                                         IO.println();
@@ -194,9 +211,7 @@ public class Main {
                                         System.out.println("Listando os livros da biblioteca");
                                         IO.println("-------------------Livros na biblioteca-----------------");
                                         IO.println();
-                                        for (String linha : linhas) {
-                                            IO.println(linha);
-                                        }
+                                        listarLivros(biblioteca);
                                         IO.println();
                                         IO.println();
                                         IO.println();

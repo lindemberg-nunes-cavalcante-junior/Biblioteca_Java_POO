@@ -62,7 +62,7 @@ public class Biblioteca{
 
     public void delLivro(String Nome){
         for (Livro i : livros){
-            if(i.getTitulo() == Nome){
+            if(i.getTitulo().equals(Nome)){
                 livros.remove(i);
             }
         }
