@@ -132,7 +132,6 @@ public class Main {
                                 System.out.println("1: Registrar funcionario");
                                 System.out.println("2: Listar livros");
                                 System.out.println("3: Adicionar livro");
-                                System.out.println("4: Editar Livro");
                                 System.out.println("5: Excluir Livro");
                                 operation = (char) System.in.read();
                                 while ((lixo = (char) System.in.read()) != '\n') {

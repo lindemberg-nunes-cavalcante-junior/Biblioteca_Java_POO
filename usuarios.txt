@@ -1,0 +1,5 @@
+Dom Casmurro , Machado de Assis , 5 , Romance , 0 , 2 , 1899
+Abacates caem , Matheus , 12 , 4 , false , 0 , 1997
+livro teste , lindemberg , 1 , coluna 2 , true , 0 , 2024
+joao e o pe de feijao , olimar , 1 , 90 , false , 0 , 1990
+Wildcards , G.G.Orwell , 1 , 2 , false , 1 , 2023
