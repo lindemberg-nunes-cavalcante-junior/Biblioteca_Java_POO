@@ -1,6 +1,7 @@
 package Objetos;
 import java.io.*;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Arquivo {
 
@@ -20,9 +21,9 @@ public class Arquivo {
         }
     }
 
-    public ArrayList<String> ler() {
+    public List<String> ler() {
 
-        ArrayList<String> linhas = new ArrayList<>();
+        List<String> linhas = new ArrayList<>();
 
         try (BufferedReader reader = new BufferedReader(
                 new FileReader(caminho))) {
@@ -42,7 +43,7 @@ public class Arquivo {
 
     public String[] procurar(String entrada) {
 
-        ArrayList<String> resultados = new ArrayList<>();
+        List<String> resultados = new ArrayList<>();
 
         for (String linha : ler()) {
 
@@ -57,7 +58,7 @@ public class Arquivo {
     public void remover(String entrada) {
 
         Arquivo arquivo = new Arquivo(this.caminho);
-        ArrayList<String> linhas = arquivo.ler();
+        List<String> linhas = arquivo.ler();
 
         boolean removido = false;
 

@@ -26,7 +26,7 @@ public class Main {
     }
 
     public static void mainstartPessoa(Biblioteca biblioteca, Arquivo arquivo) throws IOException {
-        ArrayList<String> temppessoa = arquivo.ler();
+        List<String> temppessoa = arquivo.ler();
         for (String linha : temppessoa) {
             String[] dados = linha.split(" , ");
             if (dados.length >= 4) {
@@ -89,7 +89,7 @@ public class Main {
         Arquivo arquivoregistro = new Arquivo("registro");
         Arquivo arquivolivros = new Arquivo("livros");
         mainstartPessoa(biblioteca, arquivoregistro);
-        ArrayList<String> linhas = arquivolivros.ler();
+        List<String> linhas = arquivolivros.ler();
         ArrayList<String> livroArrayList = new ArrayList<>();
         for (String linha : linhas) {
             String[] livro = linha.split(" , ");
@@ -178,7 +178,6 @@ public class Main {
                                         IO.println();
                                         String nome = scanner.next();
                                         biblioteca.delLivro(nome);
-                                        arquivolivros.remover(nome);
                                         IO.println();
                                         IO.println();
                                         IO.println();
