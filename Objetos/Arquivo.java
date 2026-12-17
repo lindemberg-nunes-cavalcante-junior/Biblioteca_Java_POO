@@ -75,20 +75,20 @@ public class Arquivo {
 
         if (removido) {
 
-            try (FileWriter writer = new FileWriter("usuarios.txt", false)) {
+            try (FileWriter writer = new FileWriter(this.caminho, false)) {
 
                 for (String linha : linhas) {
                     writer.write(linha + "\n");
                 }
 
-                System.out.println("Usuário removido com sucesso!");
+                System.out.println("Removido com sucesso!");
 
             } catch (IOException e) {
                 System.out.println("Erro ao remover: " + e.getMessage());
             }
 
         } else {
-            System.out.println("Usuário não encontrado!");
+            System.out.println("Não encontrado!");
         }
     }
 

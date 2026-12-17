@@ -132,7 +132,7 @@ public class Main {
                                 System.out.println("1: Registrar funcionario");
                                 System.out.println("2: Listar livros");
                                 System.out.println("3: Adicionar livro");
-                                System.out.println("5: Excluir Livro");
+                                System.out.println("4: Excluir Livro");
                                 operation = (char) System.in.read();
                                 while ((lixo = (char) System.in.read()) != '\n') {
                                     /* Deleta a sobra que da entrada */}
@@ -172,12 +172,13 @@ public class Main {
                                     case '3':
                                         mainaddlivro(biblioteca);
                                         break;
-                                    case '5':
+                                    case '4':
                                         IO.println();
                                         IO.println("-------------------Digite o Nome do Livro-----------------");
                                         IO.println();
                                         String nome = scanner.next();
                                         biblioteca.delLivro(nome);
+                                        arquivolivros.remover(nome);
                                         IO.println();
                                         IO.println();
                                         IO.println();
